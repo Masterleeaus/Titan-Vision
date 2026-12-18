@@ -1,0 +1,805 @@
+{
+  "schema_version": "2.2",
+  "key": "titan-ai-vision",
+  "name": "Titan AI Vision",
+  "version": "1.12.6",
+  "folder": "TitanAIVision",
+  "namespace": "App\\Extensions\\TitanAIVision",
+  "provider": "App\\Extensions\\TitanAIVision\\System\\TitanAIVisionServiceProvider",
+  "family": "native",
+  "compatibility": {
+    "magicai": ">=8.0",
+    "php": "^8.2",
+    "laravel": "^10.0"
+  },
+  "dependencies": {
+    "parent": null,
+    "required": [
+      {
+        "key": "titan-signal",
+        "version": ">=1.0"
+      }
+    ],
+    "optional": [
+      {
+        "key": "titan-assist",
+        "version": "*"
+      },
+      {
+        "key": "titan-autonomy-engine",
+        "version": "*"
+      },
+      {
+        "key": "titan-assurance",
+        "version": "*"
+      },
+      {
+        "key": "titan-command-bus",
+        "version": "*"
+      },
+      {
+        "key": "titan-rewind",
+        "version": "*"
+      },
+      {
+        "key": "titan-knowledge-authority",
+        "version": "*"
+      },
+      {
+        "key": "titan-gear",
+        "version": "*"
+      }
+    ],
+    "peers": [],
+    "conflicts": []
+  },
+  "capabilities": [
+    "vision.analysis",
+    "vision.evidence",
+    "vision.annotations",
+    "vision.evidence-review",
+    "vision.workflow-proposal",
+    "vision.completion-assurance",
+    "vision.mobile-capture",
+    "vision.before-after-comparison",
+    "vision.evidence-timeline",
+    "vision.assurance-readiness",
+    "vision.evidence-continuity",
+    "vision.historical-baseline",
+    "vision.repeat-visit-history",
+    "vision.spatial-regions",
+    "vision.spatial-hierarchy",
+    "vision.evidence-quality",
+    "vision.capture-guidance",
+    "vision.asset-visual-passport",
+    "vision.asset-identity-candidates",
+    "vision.asset-condition-history",
+    "vision.vertical-packs",
+    "vision.vertical-taxonomy",
+    "vision.vertical-completion-rules",
+    "vision.completion-assurance-v2",
+    "vision.scope-evidence-reconciliation",
+    "vision.variation-blockers",
+    "vision.quote-intelligence",
+    "vision.variation-intelligence",
+    "vision.missing-measurements",
+    "vision.safety-compliance",
+    "vision.regulated-risk-review",
+    "vision.human-authority-safety",
+    "vision.knowledge-resolution",
+    "vision.equipment-knowledge",
+    "vision.public-knowledge-capture",
+    "vision.universal-camera",
+    "vision.visual-intent-routing",
+    "vision.intent-aware-knowledge",
+    "vision.equipment-intelligence",
+    "vision.parts-intelligence",
+    "vision.troubleshooting-intelligence",
+    "vision.authoritative-manual-resolution",
+    "vision.parts-compatibility-evidence",
+    "vision.visual-measurement",
+    "vision.quote-scope-intelligence",
+    "vision.authoritative-quote-handoff",
+    "vision.visual-inventory",
+    "vision.job-kit-readiness",
+    "vision.gear-reconciliation",
+    "vision.visual-job-report",
+    "vision.customer-evidence-pack",
+    "vision.report-review-handoff",
+    "vision.live-camera-session",
+    "vision.multi-frame-context",
+    "vision.guided-capture",
+    "vision.interactive-diagnostics",
+    "vision.source-backed-procedures",
+    "vision.diagnostic-evidence-loop",
+    "vision.visual-service-coach",
+    "vision.procedure-guidance",
+    "vision.stage-verification",
+    "vision.job-classification",
+    "vision.automatic-workflow-proposal",
+    "vision.production-readiness",
+    "vision.canonical-company-boundary"
+  ],
+  "contributions": [],
+  "permissions": [
+    "titan-ai-vision.read",
+    "titan-ai-vision.analyse",
+    "titan-ai-vision.review",
+    "titan-ai-vision.route",
+    "titan-ai-vision.admin"
+  ],
+  "external_hosts": [
+    "api.openai.com"
+  ],
+  "routes": [
+    {
+      "profile": "authenticated-user",
+      "prefix": "dashboard/user/titan-ai-vision",
+      "name_prefix": "dashboard.user.titan-ai-vision."
+    },
+    {
+      "profile": "admin",
+      "prefix": "dashboard/admin/titan-ai-vision",
+      "name_prefix": "dashboard.admin.titan-ai-vision."
+    }
+  ],
+  "database": {
+    "migrations": true,
+    "owned_tables": [
+      "titan_vision_evidence_sets",
+      "titan_vision_evidence_items",
+      "titan_vision_annotations",
+      "titan_vision_workflow_requests",
+      "titan_vision_comparisons",
+      "titan_vision_evidence_lineage"
+    ],
+    "shared_tables": [
+      "menus"
+    ],
+    "migration_strategy": "expand-migrate-contract",
+    "migration_lock": true,
+    "chunked_backfills": true,
+    "old_new_worker_compatibility": true,
+    "interrupted_migration_recovery": true
+  },
+  "queues": {
+    "used": false,
+    "queue_names": [],
+    "tenant_context_required": true,
+    "delivery_contracts": []
+  },
+  "schedules": [],
+  "webhooks": [],
+  "billing": {
+    "mode": "none",
+    "reservation_required": false,
+    "ledger": ""
+  },
+  "data": {
+    "tenant_key": "company_id",
+    "default_uninstall_policy": "retain",
+    "owned_paths": [
+      "uploads/titan-ai-vision"
+    ],
+    "credential_storage": "none",
+    "classifications": [
+      "INTERNAL",
+      "CONFIDENTIAL"
+    ],
+    "export_supported": true,
+    "retention_policy": "documented evidence retention per tenant",
+    "encryption_at_rest": true,
+    "deletion_policy": "tenant-controlled with preserved audit/provenance"
+  },
+  "lifecycle": {
+    "register_key": true,
+    "uninstall": true,
+    "idempotent": true,
+    "supports_disable": true,
+    "upgrade_strategy": "forward-only migrations"
+  },
+  "tests": [
+    "feature",
+    "architecture"
+  ],
+  "support": {
+    "telegram": "https://t.me/titanzero",
+    "documentation": "docs/ARCHITECTURE.md"
+  },
+  "capability_contracts": [],
+  "health": {
+    "liveness": true,
+    "readiness": true,
+    "dependency_checks": [
+      "database"
+    ],
+    "degraded_mode": true,
+    "statuses": [
+      "HEALTHY",
+      "DEGRADED",
+      "UNAVAILABLE",
+      "DISABLED",
+      "MAINTENANCE",
+      "DRAINING"
+    ],
+    "operational_health": true,
+    "historical_incidents_separate": true,
+    "scopes": [
+      "platform",
+      "tenant",
+      "source_component"
+    ],
+    "current_pressure": true,
+    "recent_incident_rate": true
+  },
+  "observability": {
+    "structured_logging": true,
+    "metrics": true,
+    "tracing": true,
+    "signal_events": true,
+    "required_context": [
+      "extension_key",
+      "company_id",
+      "trace_id",
+      "correlation_id",
+      "causation_id",
+      "root_causation_id"
+    ],
+    "redacted_fields": [
+      "authorization",
+      "token",
+      "secret",
+      "password",
+      "signature"
+    ]
+  },
+  "resilience": {
+    "timeouts": true,
+    "retries": true,
+    "dead_letter": true,
+    "circuit_breaker": true,
+    "backpressure": true,
+    "terminal_failure_state": "ATTENTION_REQUIRED",
+    "retryable_errors": [
+      "timeout",
+      "rate_limit",
+      "transient_provider_error"
+    ],
+    "permanent_errors": [
+      "authorization_denied",
+      "validation_failed"
+    ]
+  },
+  "authorization": {
+    "policy_enforced": true,
+    "tenant_object_scope": true,
+    "ai_mutations_via_capabilities": false,
+    "authorization_matrix": "docs/AUTHORIZATION-MATRIX.md"
+  },
+  "concurrency": {
+    "strategies": [
+      "optimistic-lock",
+      "unique-constraint"
+    ],
+    "idempotency": true,
+    "entity_versioning": true,
+    "race_tests": true,
+    "idempotency_contract": {
+      "required": true,
+      "scope": "company_id+operation_id",
+      "ttl_seconds": 86400,
+      "no_expiry_permitted": false,
+      "key_owner": "capability",
+      "duplicate_semantics": "return-original-receipt",
+      "collision_behavior": "reject-conflicting-payload"
+    },
+    "lease_cas": {
+      "state_machine": "pending->processing->terminal",
+      "lease_token": true,
+      "expiry": true,
+      "worker_identity": true,
+      "stale_worker_protection": true,
+      "claim_generation": true
+    }
+  },
+  "versioning": {
+    "api": "v1",
+    "events": "v1",
+    "capabilities": "v1",
+    "deprecation_window_days": 90,
+    "compatibility_window": "current major + previous major during migration"
+  },
+  "performance": {
+    "p95_http_ms": 500,
+    "p95_command_ms": 1000,
+    "max_db_queries": 25,
+    "max_external_timeout_ms": 15000,
+    "max_queue_attempts": 5,
+    "memory_budget_mb": 256
+  },
+  "slos": [
+    {
+      "name": "availability",
+      "target": "99.9%",
+      "measurement": "successful operations / attempted operations",
+      "critical": true
+    }
+  ],
+  "supply_chain": {
+    "sbom": true,
+    "dependency_audit": true,
+    "provenance": true,
+    "signature_required": false,
+    "signature_method": "none",
+    "static_analysis": {
+      "required": true,
+      "tool": "larastan",
+      "minimum_level": 8
+    },
+    "release_stage": "development"
+  },
+  "rollout": {
+    "feature_flags": true,
+    "stages": [
+      "DISABLED",
+      "INTERNAL",
+      "CANARY",
+      "TENANT_COHORT",
+      "GENERAL"
+    ],
+    "kill_switch": true,
+    "maintenance_states": [
+      "ACTIVE",
+      "DEGRADED",
+      "MAINTENANCE",
+      "DRAINING",
+      "DISABLED",
+      "UNINSTALLING"
+    ]
+  },
+  "disaster_recovery": {
+    "rpo_minutes": 60,
+    "rto_minutes": 240,
+    "restore_runbook": "docs/DISASTER-RECOVERY.md",
+    "reconciliation_required": true,
+    "backup_scope": "extension-owned durable state"
+  },
+  "secrets": {
+    "rotation_supported": true,
+    "expiry_monitoring": true,
+    "revocation_supported": true,
+    "connection_test": true,
+    "audit_metadata_only": true
+  },
+  "external_dependencies": [
+    {
+      "name": "OpenAI Vision API",
+      "host": "api.openai.com",
+      "timeout_ms": 15000,
+      "max_retries": 3,
+      "rate_limit_strategy": "bounded backoff with Retry-After",
+      "fallback": "use host vision provider binding or return DEGRADED without losing evidence",
+      "circuit_breaker": true,
+      "data_shared": [
+        "CONFIDENTIAL"
+      ]
+    }
+  ],
+  "verification": {
+    "tenant_isolation": true,
+    "authorization": true,
+    "concurrency": true,
+    "architecture": true,
+    "performance": true,
+    "fault_injection": true,
+    "upgrade": true,
+    "uninstall": true,
+    "certification_command": "titan:titan-ai-vision:certify",
+    "certification_evidence_contract": "titan.release-certification.v1"
+  },
+  "ui": {
+    "has_ui": true,
+    "responsive": true,
+    "accessibility": true,
+    "localization": true,
+    "wcag_target": "2.2-AA"
+  },
+  "documentation": {
+    "architecture": "docs/ARCHITECTURE.md",
+    "capabilities": "docs/CAPABILITIES.md",
+    "operations": "docs/OPERATIONS.md",
+    "security": "docs/SECURITY.md",
+    "data_ownership": "docs/DATA-OWNERSHIP.md",
+    "upgrade": "docs/UPGRADE.md",
+    "uninstall": "docs/UNINSTALL.md",
+    "troubleshooting": "docs/TROUBLESHOOTING.md",
+    "changelog": "CHANGELOG.md",
+    "integration_contracts": "docs/INTEGRATION-CONTRACTS.md",
+    "signal_events": "docs/SIGNAL-EVENTS.md",
+    "governance": "docs/GOVERNANCE.md",
+    "failure_modes": "docs/FAILURE-MODES.md"
+  },
+  "architecture": {
+    "profile": "intelligence-engine",
+    "modifiers": [
+      "ai-enabled",
+      "signal-aware"
+    ],
+    "overlays": [],
+    "production_core": "titan.production.core.v1"
+  },
+  "authority": {
+    "canonical_owner": true,
+    "owns": [
+      "visual_evidence_state",
+      "visual_findings",
+      "vision_review_state"
+    ],
+    "must_not_own": [
+      "customer_records",
+      "job_records",
+      "quotes",
+      "invoices",
+      "assets",
+      "safety_incidents",
+      "business_truth"
+    ],
+    "sources_of_truth": [
+      "visual_evidence_state",
+      "visual_findings",
+      "vision_review_state"
+    ],
+    "cross_domain_write_policy": "command-bus-only"
+  },
+  "workforce": {
+    "enabled": false,
+    "source_of_truth": "none",
+    "manifest": null,
+    "discovery_contract": null,
+    "direct_domain_writes": false,
+    "state_writes_via_command_bus": true,
+    "auto_activate": false
+  },
+  "governance": {
+    "command_bus": "required",
+    "risk": "required",
+    "assurance": "required",
+    "autonomy": "required",
+    "signal": "required",
+    "rewind": "required",
+    "wisdom": "optional",
+    "knowledge_authority": "optional",
+    "shield": "optional",
+    "model_council": "optional",
+    "offline_never_increases_authority": true,
+    "authority_contract": "titan.authority.convergence.v1",
+    "effective_authority_source": "titan-autonomy",
+    "external_constraints_are_upper_bounds": true,
+    "workforce_may_raise_authority": false,
+    "governance_may_raise_earned_authority": false
+  },
+  "predictive": {
+    "enabled": false,
+    "inference_is_authoritative": false,
+    "prepared_actions_mutating": false,
+    "execution_requires_fresh_governance": true,
+    "models": [],
+    "feature_sets": [],
+    "outcome_contracts": [],
+    "drift_controls": [
+      "confidence",
+      "provider",
+      "review-disagreement"
+    ],
+    "cold_start_required": false,
+    "prediction_expiry_required": false,
+    "intelligence_contract": "titan.intelligence.convergence.v1",
+    "prediction_contract": "titan.prediction.v2",
+    "feature_contract": "titan.feature-vector.v2",
+    "outcome_contract": "titan.prediction-outcome.v2",
+    "drift_contract": "titan.predictive-drift.v1",
+    "model_lifecycle_contract": "titan.predictive-model-lifecycle.v1",
+    "knowledge_provenance_required": true,
+    "wisdom_outcome_feedback_required": false,
+    "training_serving_consistency_required": false,
+    "leakage_controls_required": true,
+    "minimum_sample_required": false,
+    "tenant_coverage_required": true,
+    "prediction_never_grants_authority": true
+  },
+  "offline": {
+    "supported": false,
+    "authority_policy": "deny-offline",
+    "can_increase_authority": false,
+    "conflict_resolution": "not-applicable"
+  },
+  "data_governance": {
+    "classifications": [
+      "INTERNAL",
+      "CONFIDENTIAL"
+    ],
+    "tenant_key": "company_id",
+    "retention_policy": "documented evidence retention per tenant",
+    "export_supported": true,
+    "deletion_policy": "tenant-controlled with preserved audit/provenance",
+    "encryption_at_rest": true,
+    "legal_hold_aware": true,
+    "families": [
+      {
+        "data_family": "extension-owned-state",
+        "retention_class": "audit",
+        "archive_mode": "archivable_and_queryable",
+        "legal_hold_supported": true,
+        "pruning_allowed": false,
+        "redaction_model": "field-redaction",
+        "cold_read_supported": true,
+        "destructive_prune": {
+          "preview_required": true,
+          "candidate_set_hash_required": true,
+          "confirmation_token_required": true,
+          "atomic_claim_required": true,
+          "archive_verification_required": true,
+          "audit_required": true
+        }
+      }
+    ]
+  },
+  "service_identity": {
+    "schema_version": "1.0",
+    "service_id": "titan-ai-vision",
+    "source": "titan-ai-vision",
+    "component": "TitanAIVision",
+    "tenant_authority": "tenant-scoped",
+    "capabilities": [
+      "vision.analysis",
+      "vision.evidence",
+      "vision.annotations",
+      "vision.evidence-review",
+      "vision.workflow-proposal",
+      "vision.completion-assurance",
+      "vision.mobile-capture"
+    ],
+    "attestation": {
+      "required": true,
+      "method": "host-service-registry"
+    }
+  },
+  "control_plane": {
+    "authenticated_owner_required": true,
+    "authenticated_registrar_required": true,
+    "immutable_definition_versions": true,
+    "runtime_projection_mutable": true,
+    "runtime_quarantine_separate": true,
+    "definitions": []
+  },
+  "signal": {
+    "integration_contract": "titan.signal.integration.v1",
+    "owner_extension": "titan-ai-vision",
+    "service_identity": "titan-ai-vision",
+    "causal_context": [
+      "trace_id",
+      "correlation_id",
+      "causation_id",
+      "root_causation_id"
+    ],
+    "forbidden_payload_fields": [
+      "password",
+      "token",
+      "secret",
+      "authorization",
+      "signature"
+    ],
+    "emits": [],
+    "consumes": []
+  },
+  "navigation": {
+    "user": [
+      {
+        "label": "Titan AI Vision",
+        "route": "dashboard.user.titan-ai-vision.index",
+        "permission": "titan-ai-vision.read",
+        "icon": "tabler-eye-scan",
+        "order": 70,
+        "enabled": true,
+        "visibility": "tenant-user"
+      }
+    ],
+    "admin": [
+      {
+        "label": "Titan AI Vision",
+        "route": "dashboard.admin.titan-ai-vision.index",
+        "permission": "titan-ai-vision.admin",
+        "icon": "tabler-eye-scan",
+        "order": 70,
+        "enabled": true,
+        "visibility": "platform-admin"
+      }
+    ],
+    "host_sync": true,
+    "preserve_admin_customization": true
+  },
+  "integrity": {
+    "BUILD-PROVENANCE.json": "ab919e070aa7c153f3c117632697bc7c4629e271f0f85b3b76c0c30ddbc68e67",
+    "CHANGELOG.md": "87dcfa034fa8e386264ef9128a6336a9ae743518ea0d170ed0782a02e589c54a",
+    "README.md": "c26f3598805a694cc528d9e7474967cd13255615d84733f955109624a0ffe7db",
+    "SBOM.cdx.json": "efc7486f42b76297151df37e2ed8bbb55b68626c9f267a566af54dcaf479dc66",
+    "System/Commands/CertifyExtensionCommand.php": "fd71c9de9bb7b4fe03d6a7b2908f059f3b042c64f18f4bc0f8a1399124d913d5",
+    "System/Contracts/KnowledgeAuthorityBridgeContract.php": "288f288c00f5af5c9d0d43d07109b2d047ca46443ae9969fd8f3ef12afbf52e5",
+    "System/Contracts/TitanAIVisionManagerContract.php": "c289d3cbab91d3f1e188b81be709f9c055ecff6f5500c1e7a447deab39b7b66b",
+    "System/Contracts/VisionProviderContract.php": "2d26a83de72276a0efe68ed57452421a2237bed3a87e67ac662b55031996e609",
+    "System/Contributions/MenuContribution.php": "7ebdfc9512680dcd0c48bd0f47ce594c608be85d6c20a40980420b5d7eeb8a04",
+    "System/Http/Controllers/AdminController.php": "4a719f03f9cd280aa8f2fc741d391d9bfff47eeb76589a8bb83dd1939816e2ed",
+    "System/Http/Controllers/VisionController.php": "c950deffe29326f43e2b06aab60486b416f875ae4757d9ab753ce5097e9ff7aa",
+    "System/Http/Requests/AnalyseVisionRequest.php": "f76269169a6524d8ac39da115c0907d9ebbc8ae42e3bc0a3012e192ff1f07b20",
+    "System/Models/TitanVisionAnnotation.php": "b62eaf522648197e27fc92e0ea2fe1874d7c6fe4ce2a2235aa915544a1476549",
+    "System/Models/TitanVisionAssetConditionSnapshot.php": "aac19781a7bd74c0b1788301d1cf82a9fee0b501c6d4e7a23dbd502aa3c41add",
+    "System/Models/TitanVisionAssetIdentityCandidate.php": "74a01cd36967855861eabd3243ee6be7ad8ef9951885d406e7f9eec897d1be55",
+    "System/Models/TitanVisionAssetPassport.php": "1f7d7a799e9f39b8eefaa7272f4a2f56f5cb1aaca93e12189ec19dafd95c9a53",
+    "System/Models/TitanVisionChange.php": "02b002c1feb05fff1d0eaf4749b941abfa7bb09ce52874bcfec64cb6400c68ec",
+    "System/Models/TitanVisionComparison.php": "c500670aa3ed45e13527b4a851ae4ac30f2a5114640d2bbbfa728b808bd1de3c",
+    "System/Models/TitanVisionEvidenceItem.php": "a11f308cfaff8fed75920364fd2d52ea53ddccb88858f4c649b070818fd97f64",
+    "System/Models/TitanVisionEvidenceLineage.php": "4d524df3ab87cd8de243b31c0383cb18eed9cc53382195fa7032f422e289d473",
+    "System/Models/TitanVisionEvidenceSet.php": "32fcd230ddd4eb1b0480a7d72d0b7a2a87ffdc6e5fe0d1ad5eef858d1835dac1",
+    "System/Models/TitanVisionWorkflowRequest.php": "7fd31b4592f30fd314c5a5581190e5f35977a5425c6b44194b27e185c6af4e5c",
+    "System/Providers/HostVisionProvider.php": "0fcb7bbac472233a5c58138010a71ad512eb16545a7714a46fadbdee0b33cbb8",
+    "System/Providers/OpenAIResponsesVisionProvider.php": "f3f858986c48f76d72898535aa02bc7844e584a016d09c73d34d19b7699149be",
+    "System/Services/AssetVisualIdentityPolicyService.php": "16f1788697483184538cc6f76390fdf12a5e766f3a83c4143e0b5c6beb36b0d5",
+    "System/Services/AssetVisualPassportService.php": "5171c6ff6c385f15ee621e34d8809c78be4d24b723126e4bf337e1ad97030706",
+    "System/Services/BeforeAfterPairingService.php": "a74802ecbbd11245aac6fb9938198ff0e2717dce186e9fdd2c9f4440cf9bb6d8",
+    "System/Services/CompletionAssuranceRuleService.php": "684e85e410ebf6e1f34525913aa637598a95c95a49d1885266e4966ca40eaa22",
+    "System/Services/CompletionAssuranceV2Service.php": "0be3987aedaf7cf533a2aba919cccbe07f1f6b3fe09b07f66d22d47913fc440d",
+    "System/Services/EquipmentPartsTroubleshootingService.php": "9f3c608a15c921686b8b2cfd3c487c899204579b0d464ea6bfa0c55845c6d413",
+    "System/Services/EvidenceChecklistService.php": "93a2ec19610c3301fccf29b9d6e554ff29e90ee962b88ab49ac2e39498a9d6d4",
+    "System/Services/EvidenceContinuityPolicyService.php": "5773e96cfb09713e94898ae29cc2ac317910f48ea3a472cf8f5f14905d1fe1bc",
+    "System/Services/EvidenceContinuityService.php": "491d1a5dd57991954247bea3d41f9c6ec0c721629d45ceadc50cf21c6ba133b3",
+    "System/Services/EvidenceQualityAnalyzerService.php": "58e6cbbd97c990fa7ba2419ee5db7670c826a6cc8e1b0a3735c12cae299ef9f1",
+    "System/Services/EvidenceQualityPolicyService.php": "e1c2f0271740d1778a19376f56946755e5825787f3e6999ff686bbab5384792f",
+    "System/Services/EvidenceTimelineService.php": "8711ddb6f6552ed57a541a7147d03aafcd9598ce9df7b08298f3af0ea7b3ab2d",
+    "System/Services/InspectionProfileRegistry.php": "ac92baea8a5edbfed7052c8c644035e0e81e788d776a4f6db3fe83a9c1502dd5",
+    "System/Services/KnowledgeAuthorityBridge.php": "d8890e396bb3965bb7c4d1a813da13542ccbc9dbd2c66bf6b37932dfd46870b7",
+    "System/Services/LiveCameraFieldAssistantService.php": "5779112796b9ada667918b968ee0152f58373ecaef32610b4751d5f83b5152d4",
+    "System/Services/QuoteVariationIntelligenceService.php": "1a90fd85cdeb2935a88930881a5d9b652d1f5ee99c79d2721713d3dbfc68fa44",
+    "System/Services/SafetyCompliancePolicyService.php": "0477b6f13da6a0c2e559d79ba7a227d3ec8a9fb9bd2cb879424b3fc454f95f19",
+    "System/Services/TitanAIVisionManager.php": "f56017fc26a79f565365ed6d9553ceb57dddc2f441b3674a87a7c0c9a3193dc7",
+    "System/Services/VerticalInspectionPackRegistry.php": "c426636cca63b2753dd83d8c1cec7c15a076df839731b0fee2aaf85d17dbc95e",
+    "System/Services/VisionChangeDetectionPolicyService.php": "0edd4090c97cad56886f7bee1952a31c326622efda4d39490ff4a4dff86b7f34",
+    "System/Services/VisionChangeDetectionPromptBuilder.php": "bc78f60e366ce066d15d17b856e54aed8ca978ed7e07cc5c601a14d758eb19cf",
+    "System/Services/VisionChangeDetectionService.php": "cce90a782f19a4a9b6e5ff155ad6f119fc8bfa4d5b891f4736cc2b36072ae489",
+    "System/Services/VisionComparisonScoringService.php": "99776b297dd4e7cc031717f0a53cccada345a2ecf11a1f1dd0bf9453c7fde5d2",
+    "System/Services/VisionContextResolver.php": "a7fa5b725102b88567cac293bbcff1785272a7393b9ab6c0f22f653352cb84ba",
+    "System/Services/VisionEvidenceService.php": "da961dfe4819a59a9b36dcb97c2b52f51b186ebfd836c67c45df010a178add2c",
+    "System/Services/VisionFindingParser.php": "e4fc9b9a25f4cdae755c8cdda0c2c461260a44d910144bac35150ee23e968ce3",
+    "System/Services/VisionModeRegistry.php": "cb194448a2fccb02ac6a9164675b484e1c796c1d8201dc320adfb4a4c59416a1",
+    "System/Services/VisionProductionReadinessService.php": "a7c87096d14de92c5b85ad1658084e6908b697b6fe342a4b243a9c5f56e0627c",
+    "System/Services/VisionPromptBuilder.php": "87565a49070aac640cd7efeb5806cdc858645480ca6cae4dfee6ed72b312e112",
+    "System/Services/VisionProviderRegistry.php": "26ae324a0f42e3c41207232a121d76e69aa2bef374628c4fa1883740f127f76f",
+    "System/Services/VisionWorkflowRouter.php": "b2a4680989f72ae42b65e1e7db076fd622b5c38f7772ac3f764ac9bf6407ee39",
+    "System/Services/VisualDiagnosticAgentService.php": "f262b8b34dad64817b537c073a9f087df5b23e2672aab1787a81897c7223543f",
+    "System/Services/VisualIntentRouter.php": "148e0e892762259f4a75ecfa2451c57a0774ac5993daf0fcd71ad29a87db6028",
+    "System/Services/VisualInventoryGearIntelligenceService.php": "5fe6545fd533ac734915cc953dd7b482d71720be3a7c2131c6e3ddc4890d9cfe",
+    "System/Services/VisualJobClassificationWorkflowService.php": "3dead0c1ed6f883d68ae8fe9ab2710cf6111b5d77bff1c79e8691ce0f232c5ec",
+    "System/Services/VisualJobReportComposerService.php": "d890e330e4381fc7d45d3bd4472b1b69779397009d35e2d84a348fbc6febdaac",
+    "System/Services/VisualMeasurementQuoteIntelligenceService.php": "f1551098b90aac1073b6f4d05eccae67ade68876a0a43e702b64d23f0f8a14dc",
+    "System/Services/VisualServiceCoachService.php": "3c99bfc041151154093fceb9d383d5a1c78de667881079e71544f2f7c7064eca",
+    "System/Support/VisionResult.php": "24abf285281aabd23b430bd907900216ac4fe837cfb2fe2b703eb7cdf550524c",
+    "System/TitanAIVisionServiceProvider.php": "9be05c7ae461697d1fb07cdfad4877fcef72c4a37a93f0d1373c1271034f9251",
+    "config/titan-ai-vision.php": "77a7bb1a7485aaa5ef51f2f5c78e5806fc07256a3891aaffc90f5c088eb58d4b",
+    "database/migrations/2026_08_11_180001_create_titan_ai_vision_evidence_tables.php": "4fbdd27c54f65a4f18de6afef477627dd5d44a53fe0cddf2d0f172d04b0d9ff7",
+    "database/migrations/2026_08_11_180002_create_titan_ai_vision_workflow_requests.php": "6486ff6c622fa3d8d865a40f7f5a9320c66b80c4089d753512991b27d892d027",
+    "database/migrations/2026_08_11_180003_register_titan_ai_vision_menu.php": "f4dc6a21b6818d0029e62bd7a97e5a3358ddf7139d0b7561a616c4ba998b2198",
+    "database/migrations/2026_08_18_230001_add_tenant_context_to_titan_ai_vision.php": "1c46dcbc5edbe37547c70a3b97a843182a470b5d52c451573c7e8fcc64232afa",
+    "database/migrations/2026_08_19_000001_create_titan_vision_comparisons.php": "cee420a437a453a320f632b5d5343ff974a51fd684afa558e9ca34ded4b6e4ab",
+    "database/migrations/2026_08_19_004001_add_longitudinal_evidence_continuity.php": "d419cae9061e7800ec12288ea60a3db37dfa6aee066dd15490b1234520ff2667",
+    "database/migrations/2026_08_19_010001_create_titan_vision_changes.php": "9d1393beb2f071f0413acd754b1038b5090020ea323252f8918f5024ba719684",
+    "database/migrations/2026_08_20_010001_add_advanced_spatial_inspection.php": "d7b7b25dd9266ab2859a1bf2514dd242910cafb71aeb7e9d6be35f388142b577",
+    "database/migrations/2026_08_21_020001_create_titan_vision_asset_visual_passports.php": "4a6cd6c4bd33a8b29251228009550a6e07339e3074f557fb628e870d3eb65df2",
+    "database/migrations/2026_08_24_020001_canonicalise_company_id_boundary.php": "0acbb9dba1248290a566933dc46e0ef5f58fe6cd46cb78e4c064eb8ed7b4d7ef",
+    "docs/ARCHITECTURE.md": "6f1fc0eac89b53c348ed6b4dbc9a2fd4753f8068a3c7b72e7f2e851adff7821d",
+    "docs/AUTHORIZATION-MATRIX.md": "d00b5f9d0329db49691ed996bd3be7a805eaa3b154053667cbdd52f491fe276f",
+    "docs/CAPABILITIES.md": "c8ab2b1bd73eacad6a418e8441df076acf1c770a56b9c078236fad25f5f52d5b",
+    "docs/DATA-OWNERSHIP.md": "fdf6e4b8832d0e97763bc3d461acd2980ca16a8d3dd87e09526d6f618a1145f8",
+    "docs/DISASTER-RECOVERY.md": "fa67051fff59e176a5774145d348fbede470136da5fcf5712ed1c5083df2acee",
+    "docs/EQUIPMENT-PARTS-TROUBLESHOOTING.md": "ec2ccaee55bed6910fe11cadfa79918f5c33f8ad69e7d7abc1529055622910da",
+    "docs/FAILURE-MODES.md": "21deb0708b6affebc02352d1b8bdef309d637452fb671f8934e904b93bfa8e38",
+    "docs/GOVERNANCE.md": "242ed6d00f266377a7cd7515c004083bdc97d81549cfba1d87d93125949cbb07",
+    "docs/INTEGRATION-CONTRACTS.md": "6acdc6e725043bd3de7275abc5a199d35571adf3dbe02da2382a415b449df062",
+    "docs/LIVE-CAMERA-MULTI-FRAME-ASSISTANT.md": "0d71d7aa1a0682504abbda702c1b9ae778a51027b04e39c222e6ef26af8d12db",
+    "docs/OPERATIONS.md": "aa08dcdfad92b7f3f87ae5b0b14aec871af8a8630e6ffbda932c0064497ded50",
+    "docs/PRODUCTION-CONVERGENCE.md": "3d602c48f86fbdb3e27a8ec6aa0dc7f118ed63d496ac1c2e8dc692e6ff65c91e",
+    "docs/SECURITY.md": "0a897f92746fa56fe3851cb8aa47a47aee5b2c0380d87cc4882ee2d73e6593a0",
+    "docs/SIGNAL-EVENTS.md": "2880acb970607ccde759356ee846134064dfa8c4e38659cd53b6c55a39bc37bb",
+    "docs/TROUBLESHOOTING.md": "12fe02a5dea4704062a04cb61ee54a5b7a85bcba96b3162d92afefc3cfd2543a",
+    "docs/UNINSTALL.md": "31f64246dc59a02d7434e6dd7463e91db7551e43b9d9ebf4c7481aaacb828d06",
+    "docs/UNIVERSAL-VISUAL-INTENT.md": "3a08ac1460295cff1e5b414b43a08048966e47d06afb0bc93cfb3513c247a1e0",
+    "docs/UPGRADE.md": "7b91498d5833208eefef0de7036abb0f6aa0f22bbc5653c0b7a7d2c5186f885a",
+    "docs/VISUAL-DIAGNOSTIC-AGENT.md": "83b11c51cf0007b29962a4a607b1f18967f9d08aa64ed9aa2e4b793b2fb68af5",
+    "docs/VISUAL-INVENTORY-GEAR.md": "0a8c1c7a3654af16c51450785e62676b343848e8e84c003fd9f67d9c8c8a7267",
+    "docs/VISUAL-JOB-CLASSIFICATION-WORKFLOW.md": "74656a1cb94edff9cade168e6578a58227e7db6c59b74cf5c5e0b88be8776c64",
+    "docs/VISUAL-JOB-REPORTS.md": "01d2efd648ec311c739fe4aed515a6c36fbaf069a56b6e7da8e0d8ce3ce0ed57",
+    "docs/VISUAL-MEASUREMENT-QUOTE-INTELLIGENCE.md": "58bfdedddadf5db02b8b30432b7773582e26f40b826d1b4f9cd533831b3dba01",
+    "docs/VISUAL-SERVICE-COACH.md": "f2126d8ee9cc70dfe2d4fa4e5d7ab270d6466a5669634175215c7667620a3b83",
+    "docs/implementation-plan.md": "04fd6449f480a33134d8368f9ff327f5821efeba41c7024427d45c3d1f3a0b9b",
+    "resources/lang/en/messages.php": "853c486b1e514e9e31f025df081d430c00926ca1640e69fe13a5ebf10c067eb4",
+    "resources/views/admin.blade.php": "037b7dcb92f90961dc231ae1d7075e3c13abd6b3079b1cc99d95f066a2694665",
+    "resources/views/asset-passport.blade.php": "2a0b21ed75bbe52521696f1f12666b7b6645ac9d0b935ba9beab3c0991cb51f7",
+    "resources/views/asset-passports.blade.php": "129a333633810ef9ed7077316ed077b2766c3f54f0c092efd307ba70545b0780",
+    "resources/views/evidence.blade.php": "80eac97882951ee796701f4ba11cf2ad4d651ad842a3cd435f40ec812e04b877",
+    "resources/views/index.blade.php": "76516e698bdcdbcf443de17d559972dc75215a760bfa7de384449c422bcc918d",
+    "routes/admin.php": "e09249017128d86dbe6744181176903176dca112900d394f37467281a67e75ab",
+    "routes/user.php": "444ef680dd57e00ad647294cae85715f90d4c24e2e9a175f393ff00a80875946",
+    "tests/Architecture/BoundaryTest.php": "93594f2dc4ffc98a0c5a24527d89953d7e7fddb609aa4cac0ccda80b01f3c060",
+    "tests/Architecture/CanonicalCompanyBoundaryTest.php": "3991d983474bec3f1d37d420501e5cde64d4c862c69c59215cfe10a28235b6b2",
+    "tests/Feature/AdvancedSpatialInspectionTest.php": "b4410ff78fbf590e63e41768ebef206affe3f81a6b249419eaae4b6fb720da1d",
+    "tests/Feature/AssetVisualIntelligenceTest.php": "be7b8924e55e39fcd9a5f435a86d1360597fb3b89d8012fec87a97615b93b0f6",
+    "tests/Feature/BeforeAfterPairingTest.php": "e0d7a8d8abdef13d2145f9f3ceaf4dae5178717480b345123ad65347fdc586ce",
+    "tests/Feature/ChangeDetectionPolicyTest.php": "ae19ad14a89e04f9a8bccdb2025ef98ba6a49ecc896d8989d7db2e8c8823161b",
+    "tests/Feature/ChangeDetectionRuntimeTest.php": "b3f26842e6ed545e206caed5102fddfd987c37b4c2cd73bfe2e9226825a964fb",
+    "tests/Feature/ComparisonScoringTest.php": "a91a172a8374e178b8b6a6a248c7c222c9e41f2c9ebc5f076fbe012e86bb5bd1",
+    "tests/Feature/CompletionAssuranceRulesTest.php": "c1772da244fd71fcaefe6bb92b0b63857574316ac9b38386e2907c7c08648699",
+    "tests/Feature/CompletionAssuranceV2Test.php": "4650a1e2c411e3ad78bf8e5d3f3b95b92f24c7de6862c6a5d8cfea94968ee52c",
+    "tests/Feature/EquipmentPartsTroubleshootingIntelligenceTest.php": "c98bdb9b48cf288387da5046b13efad3226b56e725444805d39ac09ffb954334",
+    "tests/Feature/EvidenceContinuityPolicyTest.php": "a4f33245b14d23680ab04b700148562d24beca60bc59cc240ebdccc25dca6aa0",
+    "tests/Feature/EvidenceContinuityRuntimeTest.php": "e4db466cea80120308ff275c7d51b0f042d798f17d234c2547808e6add5042a8",
+    "tests/Feature/EvidenceQualityCaptureGuidanceTest.php": "83799a81f5727bc3d59bd6048a877a12086abdf770b56d81b26454c5bae390c1",
+    "tests/Feature/EvidenceReviewTest.php": "e7dd9a9bdce6627e421078a503e224d6acf625230bf1f3fb26d602d84f46ec10",
+    "tests/Feature/Installer176ManifestCompatibilityTest.php": "67d34a4efb3a07a958987bb6aa4c6b37d5ac4b9dee76f776c5601926cfdd3729",
+    "tests/Feature/KnowledgeAuthorityIntegrationTest.php": "c83fe4c80e110341971d0a007a42aa4e1271b5aaa1ce5903b2491ce23830303e",
+    "tests/Feature/LiveCameraFieldAssistantTest.php": "a06627a264f3a8bec43c30119de1edf64bb86411d886474ceaf25705e8e9519b",
+    "tests/Feature/MobileCaptureTest.php": "57482f18f5687acbb8994afcb97e33ec73306d437849f66b7f74c15453938c98",
+    "tests/Feature/ProductionConvergenceHardeningTest.php": "45a9b742211cf47852d5aca90a0a5670cbde1c68f9813f5e690a4921ace6d92b",
+    "tests/Feature/ProfileDepthTest.php": "6051de684918b0602dbf6a27770ec8490541ab0e44b00973920b3a25127d7f63",
+    "tests/Feature/QuoteVariationIntelligenceTest.php": "dddef65e8e036394710e4813b9bcbd9d5a4e5b61c94bb1fe0c387d0669793a2c",
+    "tests/Feature/RegistryTest.php": "df78cf9a385812a9a87e6b077d0901cd820a8b72acfae6e7c7fb6d7b0436caf0",
+    "tests/Feature/SafetyComplianceVisionTest.php": "562ab405918f21a639a8ca655b8c7ee180e4f21d831dfda78d0f51f81ab448b5",
+    "tests/Feature/VerticalInspectionPacksTest.php": "13f697f4ea1822b7239b83cbc51e8eabe001075db96d2702790ab8f63091e26d",
+    "tests/Feature/VisualDiagnosticAgentInteractiveProceduresTest.php": "bf49c286d32a916b8ad62a69cf66c6a41b25fd91c2d87627fa4cf483a2ad82bb",
+    "tests/Feature/VisualIntentRouterTest.php": "722e64e2b6a0ed62e7578296152349fe5963d80780100e3b1b5b96de19b2adf9",
+    "tests/Feature/VisualInventoryGearIntelligenceTest.php": "a78fd952073d84cd7152623066d4a63d84abf84021d5c82ba0e21e444fa450a5",
+    "tests/Feature/VisualJobClassificationAutomaticWorkflowLaunchTest.php": "8046e4188b12e77cea2c1041485ee7c6af570f2e700e73fcc22c3bf059feb647",
+    "tests/Feature/VisualJobReportComposerTest.php": "30a21e5153631e1324ab05cd9cc03790100eb0f59542d9e94151790777596845",
+    "tests/Feature/VisualMeasurementQuoteIntelligenceTest.php": "cc4ae9397c993df7ff6262cde16032da391e4f0f614db6c5069674c491a1a063",
+    "tests/Feature/VisualServiceCoachProcedureGuidanceTest.php": "79e706d38a33bd8a6b94d5d727aaffca2e2d0019a2c7518ded604fbea22b3384",
+    "tests/Security/GovernanceTest.php": "be0febb5ad027868461ef440da653fe3ffd011b5c510a40f2f5fbcf8cea3583a",
+    "tests/standalone-agent3-titan-apps-convergence.php": "372323055c2c53f3526625bd07fe36a8f65e267e19af5dd9a3b914a05eff2845"
+  },
+  "description": "Production-hardened evidence-first visual field intelligence with canonical company isolation, governed knowledge, diagnostics, quoting, inventory, reporting, live camera assistance and workflow proposals.",
+  "cost_sovereignty": {
+    "schema_version": "1.0",
+    "enforced_by": "titan.workforce.cost-sovereignty",
+    "resource_types": [
+      "vision",
+      "media"
+    ],
+    "execution_priority": [
+      "device",
+      "local",
+      "byo_api",
+      "titan_entitled",
+      "titan_metered"
+    ],
+    "supports_device": true,
+    "supports_byo": true,
+    "supports_titan_managed": true,
+    "managed_entitlement": "titan.vision.cloud",
+    "billing_units": [
+      "image",
+      "video-minute",
+      "request"
+    ],
+    "no_hidden_titan_fallback": true,
+    "company_boundary": "company_id",
+    "credential_policy": "secret_reference_or_encrypted_provider_connection",
+    "cost_receipt_required_for_titan_managed": true
+  },
+  "interface_contribution": {
+    "enabled": true,
+    "mode": "declarative",
+    "public_boundary": true,
+    "manifest": "resources/interface/interface-manifest.json",
+    "canonical_surfaces": [
+      "zero",
+      "go",
+      "hub"
+    ]
+  }
+}

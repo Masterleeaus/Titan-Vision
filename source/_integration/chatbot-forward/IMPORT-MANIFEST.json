@@ -1,0 +1,44 @@
+{
+  "source": "Titan-Zero-Chatbot-RUNTIME-WIRING-REPAIR-PASS11-FULL.zip",
+  "target": "Titan-AI-Vision",
+  "base_nested_zip": "Titan-AI-Vision-v1.12.6.zip",
+  "mode": "forward-integration staged source",
+  "activation": "No existing extension manifest/service provider was modified. Source is merged at its intended root for follow-up namespace/wiring adaptation. Existing source was not overwritten.",
+  "added_count": 8,
+  "collision_count": 0,
+  "added": [
+    {
+      "path": "System/TitanAI/features/voice-isolator/System/Features/VoiceIsolatorFeature.php",
+      "sha256": "75026a1f704814585e0a656ef97aa749b518eacf2852ad29c9a65e7a16fa0fc5"
+    },
+    {
+      "path": "System/TitanAI/features/voice-isolator/System/Support/RegistersSystemAIChatCapability.php",
+      "sha256": "85bbb2c8b4e5f7521bb25b108e86b4d3a53418a382d44e9f080cebc9a2fa70ed"
+    },
+    {
+      "path": "System/TitanAI/features/voice-isolator/System/Support/RuntimeDescriptor.php",
+      "sha256": "2b5833068dc0c13379d968f813cf93a255dabda983f76bb65b0c5a32f2b305ca"
+    },
+    {
+      "path": "System/TitanAI/features/voice-isolator/System/VoiceIsolatorServiceProvider.php",
+      "sha256": "3c0a7b7536fb87d63cb12a2151f28f349ab12c6971a913bbf5375c652d54c747"
+    },
+    {
+      "path": "System/TitanAI/features/voice-isolator/config/voice-isolator.php",
+      "sha256": "c241f3282b05c461f574c07235c866d00ba28d5e6d8ad0e60a862179b9108235"
+    },
+    {
+      "path": "System/TitanAI/features/voice-isolator/extension.json",
+      "sha256": "f8969da9cfa5fb1f28ba658789631ec9bf263dc70f83cd32f71d01c5ca8af58d"
+    },
+    {
+      "path": "System/TitanAI/features/voice-isolator/module.json",
+      "sha256": "e43eeafd5c82dbb995d2a04a1f19099c604cf4208c0b10085551756e2095fdbe"
+    },
+    {
+      "path": "System/TitanAI/features/voice-isolator/resources/views/generator_voice_isolator.blade.php",
+      "sha256": "de6dae9a7c52b3b05a12c5f2f1e7443f8e99b5f1f1a4fc516806be20850718e9"
+    }
+  ],
+  "collisions": []
+}

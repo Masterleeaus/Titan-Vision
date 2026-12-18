@@ -1,0 +1,29 @@
+{
+  "provider_key": "titan-ai-vision",
+  "schema_version": "1.0",
+  "enforced_by": "titan.workforce.cost-sovereignty",
+  "resource_types": [
+    "vision",
+    "media"
+  ],
+  "execution_priority": [
+    "device",
+    "local",
+    "byo_api",
+    "titan_entitled",
+    "titan_metered"
+  ],
+  "supports_device": true,
+  "supports_byo": true,
+  "supports_titan_managed": true,
+  "managed_entitlement": "titan.vision.cloud",
+  "billing_units": [
+    "image",
+    "video-minute",
+    "request"
+  ],
+  "no_hidden_titan_fallback": true,
+  "company_boundary": "company_id",
+  "credential_policy": "secret_reference_or_encrypted_provider_connection",
+  "cost_receipt_required_for_titan_managed": true
+}
